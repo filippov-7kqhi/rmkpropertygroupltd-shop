@@ -1,0 +1,67 @@
+html { scroll-padding-top: 5.5rem; }
+
+body { text-rendering: optimizeLegibility; }
+
+h1, h2, h3 { text-wrap: balance; }
+
+:where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid #9A5122;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :where(a, button):focus-visible { outline-color: #F0C9A8; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 60;
+  background: #14211F;
+  color: #F6F2EA;
+  padding: .75rem 1.25rem;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Postal card: striped envelope edge in the brand colours */
+.envelope {
+  border: 10px solid transparent;
+  background:
+    linear-gradient(#FFFDF8, #FFFDF8) padding-box,
+    repeating-linear-gradient(135deg, #1F4A46 0 16px, #FFFDF8 16px 28px, #9A5122 28px 44px, #FFFDF8 44px 56px) border-box;
+}
+
+dialog.legal {
+  margin: auto;
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: min(48rem, calc(100dvh - 2rem));
+  padding: 0;
+  border: 0;
+  background: #FFFDF8;
+  color: #14211F;
+  overflow: hidden;
+}
+dialog.legal[open] { display: flex; flex-direction: column; }
+dialog.legal::backdrop { background: rgba(20, 33, 31, .72); }
+
+.legal-body { overflow-y: auto; overscroll-behavior: contain; }
+.legal-body h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.75rem 0 .5rem;
+}
+.legal-body p, .legal-body li { line-height: 1.65; }
+.legal-body p + p { margin-top: .75rem; }
+.legal-body ul { list-style: disc; padding-left: 1.25rem; margin-top: .5rem; }
+.legal-body li + li { margin-top: .4rem; }
+.legal-body a { color: #1F4A46; text-decoration: underline; text-underline-offset: 3px; }
+
+body.dialog-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
